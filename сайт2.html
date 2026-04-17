@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Всё о пуделях</title>
+    <style>
+        body {
+            background-color: #fce4ec;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ad1457;
+            font-size: 32px;
+            padding: 20px 0 10px;
+        }
+
+        h2 {
+            text-align: left;
+            color: #880e4f;
+            font-size: 24px;
+            margin-top: 30px;
+            padding-left: 20px;
+        }
+
+        h3 {
+            text-align: right;
+            color: #c2185b;
+            font-size: 20px;
+            padding-right: 20px;
+        }
+
+        .center-text {
+            text-align: center;
+            margin: 15px 20px;
+        }
+
+        .left-text {
+            text-align: left;
+            margin: 15px 20px;
+        }
+
+        .right-text {
+            text-align: right;
+            margin: 15px 20px;
+        }
+
+        .justify-text {
+            text-align: justify;
+            margin: 15px 20px;
+        }
+
+        .bold-text {
+            font-weight: bold;
+        }
+
+        .italic-text {
+            font-style: italic;
+        }
+
+        .underline-text {
+            text-decoration: underline;
+        }
+
+        .red-text {
+            color: #c62828;
+        }
+
+        .blue-text {
+            color: #1565c0;
+        }
+
+        .orange-text {
+            color: #e65100;
+        }
+
+        .pink-text {
+            color: #ad1457;
+        }
+
+        .purple-text {
+            color: #6a1b9a;
+        }
+
+        .image-container {
+            text-align: center;
+            margin: 20px;
+        }
+
+        .image-container img {
+            width: 400px;
+            max-width: 90%;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .image-container p {
+            font-style: italic;
+            color: #555;
+            margin-top: 8px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 80%;
+            margin: 20px auto;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            border: 1px solid #f8bbd0;
+            padding: 12px 15px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #ec407a;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fce4ec;
+        }
+
+        ul {
+            margin: 15px 40px;
+            list-style-type: disc;
+        }
+
+        ol {
+            margin: 15px 40px;
+            list-style-type: decimal;
+        }
+
+        li {
+            margin: 8px 0;
+            font-size: 16px;
+        }
+
+        .nav {
+            background-color: #ad1457;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .nav-link {
+            color: white;
+            font-size: 18px;
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav-link:hover {
+            background-color: #880e4f;
+            text-decoration: none;
+        }
+
+        .nav-link.active {
+            background-color: #880e4f;
+        }
+
+        .page-link {
+            color: #f8bbd0;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .page-link:hover {
+            text-decoration: underline;
+            color: #fce4ec;
+        }
+
+        .footer {
+            background-color: #ad1457;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+            font-size: 14px;
+        }
+
+        .highlight-box {
+            background: white;
+            border-left: 5px solid #ec407a;
+            padding: 15px 20px;
+            margin: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .breed-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin: 10px 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .breed-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #f8bbd0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .breed-info h4 {
+            margin: 0 0 5px;
+            color: #ad1457;
+        }
+
+        .breed-info p {
+            margin: 0;
+            color: #666;
+            font-size: 14px;
+        }
+
+        a.link-external {
+            color: #1565c0;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a.link-external:hover {
+            text-decoration: underline;
+            color: #0d47a1;
+        }
+
+        .trait-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #fce4ec;
+        }
+
+        .trait-item:last-child {
+            border-bottom: none;
+        }
+
+        .trait-item .trait-name {
+            font-weight: bold;
+            color: #ad1457;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <div class="nav">
+        <span class="nav-link active" id="nav-home" onclick="goToPage('home')">Главная</span>
+        <span class="nav-link" id="nav-about" onclick="goToPage('about')">О пуделях</span>
+    </div>
+
+    <!-- PAGE 1: HOME -->
+    <div class="page active" id="page-home">
+
+        <h1> Всё о пуделях</h1>
+        <p class="center-text" style="font-size: 18px; color: #555;">
+            Пудель — одна из самых умных и элегантных пород собак в мире!
+        </p>
+
+        <div class="image-container">
+            <img src="photo1.png" alt="Белый пудель на лужайке">
+            <p>Белый пудель — символ элегантности и грации</p>
+        </div>
+
+        <h2>1. О породе пудель</h2>
+
+        <p class="justify-text">
+            <span class="bold-text">Пудель</span> — это порода собак, которая известна своим 
+            <span class="italic-text">высоким интеллектом</span> и прекрасной способностью к обучению. 
+            Пудели бывают <span class="underline-text">четырёх размеров</span>: большой, малый, карликовый и той-пудель.
+        </p>
+
+        <div class="highlight-box">
+            <p class="purple-text bold-text">💡 Интересный факт!</p>
+            <p class="justify-text">
+                Пудель занимает <span class="blue-text">второе место</span> в рейтинге самых умных пород собак, 
+                уступая только бордер-колли. Пудели способны выучить новую команду за 5 повторений!
+            </p>
+        </div>
+
+        <h2>2. Размеры пуделей</h2>
+
+        <p class="left-text">
+            Существует <span class="orange-text">четыре разновидности</span> пуделей по размеру:
+        </p>
+
+        <ul>
+            <li><span class="bold-text">Большой пудель</span> — рост 45–60 см, вес 20–32 кг</li>
+            <li><span class="italic-text">Малый пудель</span> — рост 35–45 см, вес 8–15 кг</li>
+            <li><span class="underline-text">Карликовый пудель</span> — рост 28–35 см, вес 4–8 кг</li>
+            <li><span class="pink-text">Той-пудель</span> — рост до 28 см, вес 2–4 кг</li>
+        </ul>
+
+        <h2>3. Окрасы пуделей</h2>
+
+        <table>
+            <tr>
+                <th>Окрас</th>
+                <th>Описание</th>
+                <th>Популярность</th>
+            </tr>
+            <tr>
+                <td>Белый</td>
+                <td>Чистый белый, самый классический</td>
+                <td>⭐⭐⭐⭐⭐</td>
+            </tr>
+            <tr>
+                <td>Чёрный</td>
+                <td>Глубокий чёрный, очень эффектный</td>
+                <td>⭐⭐⭐⭐</td>
+            </tr>
+            <tr>
+                <td rowspan="2">Коричневый</td>
+                <td>От тёмного шоколада до светлого</td>
+                <td>⭐⭐⭐⭐</td>
+            </tr>
+            <tr>
+                <td colspan="2">Самый тёплый и уютный окрас</td>
+            </tr>
+            <tr>
+                <td>Абрикосовый</td>
+                <td>Нежный персиковый оттенок</td>
+                <td>⭐⭐⭐⭐⭐</td>
+            </tr>
+            <tr>
+                <td colspan="3" style="background-color: #fff3e0; font-style: italic;">
+                    * Всего признано 11 окрасов породы пудель
+                </td>
+            </tr>
+        </table>
+
+        <h3>Выберите своего идеального пуделя!</h3>
+
+        <p class="center-text">
+            <span class="italic-text">Узнайте больше:</span> 
+            <a class="link-external" href="https://ru.wikipedia.org/wiki/Пудель" target="_blank">https://ru.wikipedia.org/wiki/Пудель</a>
+        </p>
+
+        <div class="image-container">
+            <img src="photo2.png" alt="Той-пудель абрикосового окраса">
+            <p>Той-пудель абрикосового окраса — миниатюрный и очаровательный</p>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 Сайт о пуделях | <span class="page-link" onclick="goToPage('about')">Подробнее о пуделях →</span></p>
+        </div>
+    </div>
+
+    <!-- PAGE 2: ABOUT -->
+    <div class="page" id="page-about">
+
+        <h1>🐩 Характеристика пуделей</h1>
+
+        <p class="center-text" style="font-size: 18px; color: #555;">
+            <span class="italic-text">Пудели</span> — идеальные компаньоны для всей семьи
+        </p>
+
+        <div class="image-container">
+            <img src="photo3.png" alt="Пудель играет с мячом">
+            <p>Пудели очень активны и любят играть</p>
+        </div>
+
+        <h2>1. Характер пуделя</h2>
+
+        <p class="justify-text">
+            <span class="bold-text">Пудели</span> обладают <span class="italic-text">прекрасным характером</span>. 
+            Они очень <span class="underline-text">преданны</span> своим хозяевам, дружелюбны к детям и другим животным.
+            Пудели легко поддаются дрессировке и обожают учиться новому.
+        </p>
+
+        <div class="breed-card">
+            <div class="breed-avatar">🧠</div>
+            <div class="breed-info">
+                <h4 class="purple-text">Интеллект</h4>
+                <p>Одна из самых умных пород — легко обучается командам и трюкам</p>
+            </div>
+        </div>
+
+        <div class="breed-card">
+            <div class="breed-avatar">❤️</div>
+            <div class="breed-info">
+                <h4 class="pink-text">Преданность</h4>
+                <p>Очень привязывается к хозяину, всегда хочет быть рядом</p>
+            </div>
+        </div>
+
+        <div class="breed-card">
+            <div class="breed-avatar"></div>
+            <div class="breed-info">
+                <h4 class="orange-text">Игривость</h4>
+                <p>Обожает играть, бегать и развлекаться — отличный компаньон!</p>
+            </div>
+        </div>
+
+        <h2>2. Особенности содержания</h2>
+
+        <p class="left-text">
+            Содержание пуделя требует <span class="bold-text red-text">регулярного ухода</span>:
+        </p>
+
+        <ol>
+            <li><span class="bold-text">Стрижка:</span> каждые 6–8 недель у профессионального грумера</li>
+            <li><span class="bold-text">Расчёсывание:</span> ежедневно, чтобы избежать колтунов</li>
+            <li><span class="bold-text">Купание:</span> раз в 2–3 недели специальным шампунем</li>
+            <li><span class="bold-text">Прогулки:</span> минимум 2 раза в день по 30–60 минут</li>
+        </ol>
+
+        <div class="highlight-box">
+            <p class="center-text">
+                <span class="italic-text pink-text bold-text">🏆 Пудели — чемпионы по собачьим видам спорта!</span><br>
+                <span class="blue-text underline-text">Аджилити, обидиенс, танцы с собаками — пудели excel во всём!</span>
+            </p>
+        </div>
+
+        <h2>3. Здоровье и продолжительность жизни</h2>
+
+        <p class="justify-text">
+            Пудели — <span class="bold-text orange-text">здоровая порода</span> с хорошей продолжительностью жизни. 
+            При правильном уходе пудель может прожить 
+            <span class="underline-text italic-text">12–15 лет</span>.
+        </p>
+
+        <ul>
+            <li><span class="blue-text">Большие пудели:</span> живут в среднем 10–13 лет</li>
+            <li><span class="green-text">Малые пудели:</span> живут в среднем 14–16 лет</li>
+            <li><span class="pink-text">Карликовые пудели:</span> живут в среднем 14–17 лет</li>
+            <li><span class="purple-text">Той-пудели:</span> живут в среднем 15–18 лет</li>
+        </ul>
+
+        <table>
+            <tr>
+                <th colspan="3"> Сводная таблица характеристик</th>
+            </tr>
+            <tr>
+                <td rowspan="2" style="background-color: #fce4ec;"><span class="bold-text pink-text">📏 Размер</span></td>
+                <td colspan="2">от 25 см (той) до 60 см (большой)</td>
+            </tr>
+            <tr>
+                <td colspan="2">Вес от 2 кг до 32 кг</td>
+            </tr>
+            <tr>
+                <td><span class="bold-text blue-text">⏳ Продолжительность жизни</span></td>
+                <td colspan="2">12–18 лет</td>
+            </tr>
+            <tr>
+                <td><span class="bold-text orange-text">🎓 Обучаемость</span></td>
+                <td colspan="2">Очень высокая (2-е место в рейтинге)</td>
+            </tr>
+            <tr>
+                <td><span class="bold-text purple-text">🏃 Активность</span></td>
+                <td colspan="2">Высокая — нужны регулярные прогулки</td>
+            </tr>
+        </table>
+
+        <h3>Пудель — лучший друг человека!</h3>
+
+        <p class="center-text">
+            <span class="italic-text">Назад на главную:</span> 
+            <span class="page-link" onclick="goToPage('home')" style="color: #ad1457;">← Главная страница</span>
+        </p>
+
+        <div class="footer">
+            <p>© 2026 Сайт о пуделях | <span class="page-link" onclick="goToPage('home')">← На главную</span></p>
+        </div>
+    </div>
+
+    <script>
+        function goToPage(pageId) {
+            document.getElementById('page-home').classList.remove('active');
+            document.getElementById('page-about').classList.remove('active');
+            document.getElementById('nav-home').classList.remove('active');
+            document.getElementById('nav-about').classList.remove('active');
+
+            if (pageId === 'home') {
+                document.getElementById('page-home').classList.add('active');
+                document.getElementById('nav-home').classList.add('active');
+            } else if (pageId === 'about') {
+                document.getElementById('page-about').classList.add('active');
+                document.getElementById('nav-about').classList.add('active');
+            }
+
+            window.scrollTo(0, 0);
+        }
+    </script>
+
+</body>
+</html>
+
